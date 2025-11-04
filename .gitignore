@@ -1,0 +1,27 @@
+# ----------- Node & Dependencies -----------
+node_modules/
+**/node_modules/
+
+# ----------- Build Output -----------
+dist/
+**/dist/
+build/
+**/build/
+.next/
+
+# ----------- TypeScript -----------
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+
+
+# ----------- Env & Secrets -----------
+.env
+.env.local
+.env.*.local
+
+.idea/
+.vscode/
+
+
+docker-compose.override.yml
