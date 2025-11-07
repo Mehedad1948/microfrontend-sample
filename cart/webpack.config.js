@@ -14,7 +14,11 @@ module.exports = {
             exposes: {
                 './CartShow': './src/index',
             },
-            shared: ['faker']
+            shared: {
+                faker: {
+                    singleton: true // To Prevent multiple loading of the package in browser in case of different versioning in diffrent parts
+                }
+            }
         }),
         new HtmlWebpackPlugin({
             template: './public/index.html',
