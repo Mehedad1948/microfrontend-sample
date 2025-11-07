@@ -1,10 +1,24 @@
 import faker from 'faker';
 
-let products = '';
 
-for (let i = 0; i < 3; i++) {
-  const name = faker.commerce.productName();
-  products += `<div>${name}</div>`;
+function mount(el) {
+  let products = '';
+
+  for (let i = 0; i < 3; i++) {
+    const name = faker.commerce.productName();
+    products += `<div>${name}</div>`;
+  }
+
+  el.innerHTML = products;
 }
 
-document.querySelector('#dev-products').innerHTML = products;
+if (process.env.NODE_ENV === 'development') {
+  const el = document.querySelector('#dev-products')
+
+  if (el) {
+    // We are probably running in isolation
+    mount(el)
+  }
+}
+
+export { mount }
